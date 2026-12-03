@@ -112,7 +112,8 @@ df.to_csv("output.tsv", sep="\t", index=False)
 
 `sep` is what lets you work with tab-separated files, pipe-delimited exports, and the region-specific formats that use semicolons.
 
-> **Note:** `delimiter` is an accepted alias for `sep` in `read_csv` — the two do exactly the same thing. You'll see both in code online; this course uses `sep`.
+> [!Note]
+> `delimiter` is an accepted alias for `sep` in `read_csv` — the two do exactly the same thing. You'll see both in code online; this course uses `sep`.
 
 ---
 
