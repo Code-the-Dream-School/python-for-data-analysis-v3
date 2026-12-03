@@ -3,7 +3,7 @@
 This week has **two submissions**:
 
 - **Part A — Kaggle Setup Check:** a Kaggle notebook confirming your notebook environment works.
-- **Part B — Python Skills:** regex, file paths, and parsing, submitted as a pull request to your `python_homework` repository.
+- **Part B — Python Skills:** regex, file paths, parsing, and reusable functions, submitted as a pull request to your `python_homework` repository.
 
 ---
 
@@ -69,10 +69,16 @@ Carlos, 41, Chicago
 """
 ```
 
-1. Using a regular expression, parse each **valid** line into a dictionary with keys `name`, `age` (as an integer), and `city`, and collect them into a list. Skip malformed lines, printing a message for each one you skip.
-2. Build a dict comprehension mapping each person's name to their city.
-3. Use `sorted` with a **lambda** to produce the records ordered from oldest to youngest.
-4. Print your list of records, the name-to-city dictionary, and the sorted records.
+1. Write a function named `parse_line` that takes one line of text and uses a regular expression to parse it (Module 1.5). If the line is valid, return a dictionary with the keys `name`, `age` (as an integer), and `city`. If the line is malformed, return `None`.
+   - Add type hints to the parameter and the return value.
+   - Add a docstring that explains what the function does, including what happens with a malformed line.
+2. Write at least two `assert` checks for `parse_line`:
+   - one check on the **success path**, using a valid line, and
+   - one check on the **failure path**, using a malformed line.
+3. Use `parse_line` to parse each line of `raw`, and collect the valid records into a list. Skip malformed lines, printing a message for each one you skip. You may put this step in a second function, as Module 1.5 shows, but that is not required.
+4. Build a dict comprehension mapping each person's name to their city.
+5. Use `sorted` with a **lambda** to produce the records ordered from oldest to youngest.
+6. Print your list of records, the name-to-city dictionary, and the sorted records.
 
 ---
 
