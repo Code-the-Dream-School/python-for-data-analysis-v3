@@ -14,7 +14,8 @@ This week, I can...
 * Convert columns to the right types and parse messy dates, recognizing placeholder values that hide missing data.
 * Transform columns with operators, `.map()`, and `.apply()`.
 * Standardize and extract text using `.str` methods and regular expressions.
-* Validate data against ranges and allowed sets, remove duplicates, and judge outliers — while keeping an untouched raw copy.
+* Validate data against ranges and allowed sets, both column by column and one record at a time, and remove duplicates while keeping an untouched raw copy.
+* Flag outliers with the IQR rule and z-scores, and judge whether each one is an error or a real extreme.
 
 ## Topics
 
@@ -36,7 +37,7 @@ This week, I can...
 
 5. **[Validation, Duplicates, and Outliers](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/03%20-%20Data%20Cleaning%20and%20Validation/05_validation_duplicates_outliers.md)**
 
-   Checking values against ranges and allowed sets, removing duplicates, handling outliers with judgment, and keeping a raw copy so every decision is reversible.
+   Checking values against ranges and allowed sets, validating records one at a time with a function, removing duplicates, flagging outliers with the IQR rule and z-scores, and keeping a raw copy so every decision is reversible.
 
 ## Summary
 
