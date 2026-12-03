@@ -4,6 +4,8 @@
 
 You've already learned how to load and clean data. This week, you will learn how to reshape and combine it until it can answer the questions you want to ask. This process is called **data wrangling.** You will summarize data by group, combine separate tables into one, reshape long data into readable grids, and engineer new columns that surface patterns the raw data hides.
 
+**Where this week fits:** This week focuses on the **Analyze** step of the [data analysis cycle](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/02%20-%20Intro%20to%20Data%20Engineering%20with%20Pandas.md#the-data-analysis-cycle).
+
 **Learning Objectives**
 
 This week, I can...
