@@ -6,6 +6,8 @@ Week 7 covered the fundamentals of databases and SQL. This week goes deeper into
 
 This week's work happens in **Kaggle notebooks**. You have two submissions this week: the Kaggle assignment and a milestone for your final project. The project milestone instructions are on this week's assignment page.
 
+**Where this week fits:** This week focuses on the **Analyze** step of the [data analysis cycle](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/02%20-%20Intro%20to%20Data%20Engineering%20with%20Pandas.md#the-data-analysis-cycle), using SQL. Your project milestone also completes the **Get** step for your final project.
+
 **Learning Objectives**
 
 This week, I can...
