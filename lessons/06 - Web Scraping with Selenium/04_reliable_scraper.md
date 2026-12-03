@@ -150,12 +150,6 @@ The goal is to get better at navigating a changing page yourself, because sites 
 
 ---
 
-## Videos
-
-> **🆕 REVIEW (v3)** — *No Corey Schafer video covers scraper reliability or error handling. A short Selenium error-handling or "waits and retries" walkthrough would fit here if the team has one.*
-
----
-
 ## Check for Understanding
 
 **1. A page returns a 404 error. What does Selenium do?**
