@@ -42,7 +42,7 @@ A simple decision rule:
 * **Static page** (the data is in the page source) → `requests` + BeautifulSoup.
 * **JavaScript-rendered page** (the data is filled in after loading) → Selenium.
 
-This course teaches Selenium because it handles both cases — including the dynamic site in this week's example — and because the harder skill is scraping pages that build themselves with JavaScript. To tell which kind of page you have, view the page source in your browser: if the data you want is missing from the raw source but appears on the rendered page, JavaScript added it, and you need Selenium. The two tools can also be combined: Selenium loads and renders a page, then `driver.page_source` hands the finished HTML to BeautifulSoup to parse.
+This course teaches Selenium because it handles both cases, and because the harder skill is scraping pages that build themselves with JavaScript. This week's main example site, Books to Scrape, is a static page, so `requests` and BeautifulSoup would also work on it. We still use Selenium for it because most real-world sites rely on JavaScript, and the same Selenium code works on both kinds of page. The section on waiting for dynamic content below uses a JavaScript-rendered practice page. To tell which kind of page you have, view the page source in your browser: if the data you want is missing from the raw source but appears on the rendered page, JavaScript added it, and you need Selenium. The two tools can also be combined: Selenium loads and renders a page, then `driver.page_source` hands the finished HTML to BeautifulSoup to parse.
 
 ---
 
@@ -129,37 +129,43 @@ The page title is available directly as `driver.title`.
 
 ---
 
-## Worked Example: Durham County Library
+## Worked Example: Books to Scrape
 
-The Durham County Library search results are a realistic target: a list of books, each with a title, one or more authors, and a format and year. This example, and the one in Module 6.4, is the practice you will build on in the assignment.
+[Books to Scrape](https://books.toscrape.com/) is a demo bookstore built for scraping practice. Its homepage lists 20 books, and each book has a title, a price, and a star rating. The full site has 1,000 books across 50 pages. This example, and the one in Module 6.4, is the practice you will build on in the assignment.
 
-Start by inspecting the page (Module 6.1). Open the [search results](https://durhamcounty.bibliocommons.com/v2/search?query=learning%20spanish&searchType=smart) in developer tools and find one search result. Each result is an `<li>` element with a class you can read in the Elements tab. Inside it are the title, the author link(s), and a section with the format and year. Note each element's tag and class.
+Start by inspecting the page (Module 6.1). Open the homepage in developer tools and select one book. Each book is an `<article>` element with the class `product_pod`. Inside it, notice three things:
 
-Then extract the results by looping over the `<li>` elements and reading the pieces from each one:
+* **The title** is in a link (`<a>`) inside an `<h3>` heading. The visible text is shortened for long titles, for example `A Light in the ...`. The full title is stored in the link's `title` attribute.
+* **The price** is in a `<p>` element with the class `price_color`.
+* **The star rating** is not stored as text. It is part of a class name. A three-star book has a `<p>` element with `class="star-rating Three"`.
+
+Then extract the books by looping over the `<article>` elements and reading the pieces from each one:
 
 ```python
-driver.get("https://durhamcounty.bibliocommons.com/v2/search?query=learning%20spanish&searchType=smart")
+driver.get("https://books.toscrape.com/")
 
-results = driver.find_elements(By.CSS_SELECTOR, 'li.cp-search-result-item')  # class from devtools
+articles = driver.find_elements(By.CSS_SELECTOR, 'article.product_pod')  # class from devtools
 books = []
 
-for item in results:
-    title = item.find_element(By.CSS_SELECTOR, 'span.title-content').text
+for article in articles:
+    link = article.find_element(By.CSS_SELECTOR, 'h3 a')
+    title = link.get_attribute('title')          # the full title, not the shortened text
 
-    author_links = item.find_elements(By.CSS_SELECTOR, 'a.author-link')
-    authors = '; '.join(link.text for link in author_links)   # join multiple authors
+    price = article.find_element(By.CSS_SELECTOR, 'p.price_color').text
 
-    format_year = item.find_element(By.CSS_SELECTOR, 'div.format-info span').text
+    rating_class = article.find_element(By.CSS_SELECTOR, 'p.star-rating').get_attribute('class')
+    rating = rating_class.split()[-1]            # "star-rating Three" -> "Three"
 
-    books.append({'Title': title, 'Author': authors, 'Format-Year': format_year})
+    books.append({'Title': title, 'Price': price, 'Rating': rating})
 
-print(books[0])
+print(len(books))   # 20
+print(books[0])     # {'Title': 'A Light in the Attic', 'Price': '£51.77', 'Rating': 'Three'}
 ```
 
-<!-- ===== FLAG (v3): verify Durham selectors ===== -->
-> **⚠️ REVIEW** — *The class names above (`cp-search-result-item`, `title-content`, `author-link`, `format-info`) are illustrative. The live Bibliocommons markup must be inspected and the selectors confirmed (and re-confirmed periodically, since the site can change — see Module 6.4). Students find the real classes themselves via developer tools, as in the original Assignment 8. Please verify against the current site before publishing.*
+Notice two techniques in this example. First, the title comes from `get_attribute('title')` instead of `.text`, because the visible text is shortened. Second, the rating comes from the `class` attribute. The code splits the class string on spaces and keeps the last word. Data is often stored in attributes like these, so check the attributes in developer tools whenever the visible text is not what you need.
 
-Notice the handling of multiple authors: because a book can have several, `find_elements` returns a list, and the names are joined with `;`.
+> [!Note]
+> Books to Scrape is a practice site. Its homepage states that the prices and ratings were randomly assigned, so they do not describe real books.
 
 ---
 
@@ -177,22 +183,35 @@ parent = element.find_element(By.XPATH, '..')
 sibling = element.find_element(By.XPATH, 'following-sibling::div')
 ```
 
-For example, if a section is marked only by a heading with a known `id`, you can start at that heading, go up to its parent, then across to the sibling that holds the content. You will use XPath in the assignment to extract a list whose container has no convenient class.
+For example, if a section is marked only by a heading with a known `id`, you can start at that heading, go up to its parent, then across to the sibling that holds the content.
+
+On Books to Scrape, each book's price element is followed by a sibling `<p>` element that shows whether the book is in stock. Starting from the price, you can reach it with XPath:
+
+```python
+price_element = article.find_element(By.CSS_SELECTOR, 'p.price_color')
+stock = price_element.find_element(By.XPATH, 'following-sibling::p').text   # "In stock"
+```
+
+That element also has its own class (`availability`), so a CSS selector would work here too. When a class is available, the CSS selector is usually simpler. XPath is most useful when the target element has no class or attribute you can select.
 
 ---
 
 ## Waiting for Dynamic Content
 
-Because a page's content can be filled in by JavaScript *after* the page loads, an element you want may not exist yet at the moment your code looks for it, which causes an error. Rather than guessing with a fixed `sleep`, tell Selenium to **wait until** the element is present, up to a time limit:
+Because a page's content can be filled in by JavaScript *after* the page loads, an element you want may not exist yet at the moment your code looks for it, which causes an error. Rather than guessing with a fixed `sleep`, tell Selenium to **wait until** the element is present, up to a time limit.
+
+The practice page [quotes.toscrape.com/js](https://quotes.toscrape.com/js/) is built this way. If you view its page source, you will not find any quote elements. JavaScript adds each quote as a `<div class="quote">` after the page loads. This code waits for the first quote to appear:
 
 ```python
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
+driver.get("https://quotes.toscrape.com/js/")
+
 wait = WebDriverWait(driver, 10)   # wait up to 10 seconds
-results = wait.until(
-    EC.presence_of_element_located((By.CSS_SELECTOR, 'li.cp-search-result-item'))
-)
+wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'div.quote')))
+
+quotes = driver.find_elements(By.CSS_SELECTOR, 'div.quote')
 ```
 
 `wait.until()` checks repeatedly and continues as soon as the condition is met, or raises a timeout error if the limit passes. This is more reliable than a fixed delay, because it waits exactly as long as needed and no longer.
