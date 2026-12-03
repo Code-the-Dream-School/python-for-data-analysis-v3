@@ -12,8 +12,6 @@
 
 "Garbage in, garbage out" is an old saying in computing. It means that the quality of your analysis can only be as good as the quality of your data. Real-world datasets almost always arrive with gaps — a survey question left blank, a sensor that dropped a reading, a field that was never recorded. **Data cleaning** is the work of preparing messy data so the analysis you build on it is trustworthy, and handling missing values is where it usually starts.
 
-At the end of Week 2 you learned to *find* missing values with `isna().sum()`. This week you decide what to *do* about them.
-
 > **Before you clean, keep a copy.** Cleaning changes your data, and sometimes you'll want to compare against the original or undo a decision. Make an untouched copy first with `raw = df.copy()`, and do your cleaning on `df`. We'll come back to this discipline in Module 3.5.
 
 ---
@@ -66,6 +64,7 @@ df.dropna()
 
 Notice that this removed entire rows just because each had a single gap. `dropna()` is the right call when only a few rows are affected, or when the missing field is essential and can't be sensibly guessed (a transaction with no amount, say). But when a dataset is wide, a single missing cell per row can wipe out most of your data. Reach for `dropna()` deliberately, not by reflex.
 
+> [!Note]
 > By default `dropna()` drops *rows*. To drop columns that contain missing values instead, pass `axis=1`.
 
 ---
@@ -89,7 +88,7 @@ The three common strategies:
 * **The median** — a safer center when the data has outliers, because it isn't dragged around by them.
 
 >> [!Note]
->> **Filling has a cost.** Replacing every missing `Age` with the mean makes the column *look* complete, but it reduces the natural variation in the data and can produce many identical values at one point. Fill a column because it is the right choice for your analysis, not only to remove the `NaN`s.
+>> Replacing every missing `Age` with the mean makes the column *look* complete, but it reduces the natural variation in the data and can produce many identical values at one point. Fill a column because it is the right choice for your analysis, not only to remove the `NaN`s.
 
 ---
 
