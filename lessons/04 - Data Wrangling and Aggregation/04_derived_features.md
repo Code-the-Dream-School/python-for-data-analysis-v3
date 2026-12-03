@@ -6,10 +6,11 @@
 * Bin a continuous column into categories with `pd.cut()`.
 * Encode categories as numbers with label encoding (`map`) and one-hot encoding (`get_dummies`).
 * Choose the right encoding for ordered versus unordered categories.
+* Scale numeric columns to a common range with min-max scaling and standardization.
 
 ---
 
-**Feature engineering** is creating new columns that make patterns easier to see — and, later, easier for a model to learn from. This module covers three of the most useful moves: computing a value from several columns at once, turning a number into a category, and turning a category into numbers.
+**Feature engineering** is creating new columns that make patterns easier to see — and, later, easier for a model to learn from. This module covers four of the most useful moves: computing a value from several columns at once, turning a number into a category, turning a category into numbers, and scaling numbers to a common range.
 
 ---
 
@@ -114,6 +115,51 @@ The rule of thumb: **label encoding for ordered categories, one-hot for unordere
 
 ---
 
+## Scaling Numeric Columns
+
+Numeric columns often have very different ranges. In a housing dataset, the number of rooms might range from 2 to 5, while the price ranges from 150,000 to 390,000. Many machine learning models give more weight to larger numbers, so a column with large values can control the result even when it is not more important. **Scaling** converts columns to a similar range so that each one can contribute fairly.
+
+**Min-max scaling** converts every value to a number between 0 and 1:
+
+```python
+houses = pd.DataFrame({'Rooms': [2, 3, 5, 4], 'Price': [150000, 210000, 390000, 300000]})
+
+houses['Rooms_scaled'] = (houses['Rooms'] - houses['Rooms'].min()) / (houses['Rooms'].max() - houses['Rooms'].min())
+houses['Price_scaled'] = (houses['Price'] - houses['Price'].min()) / (houses['Price'].max() - houses['Price'].min())
+#    Rooms   Price  Rooms_scaled  Price_scaled
+# 0      2  150000      0.000000         0.000
+# 1      3  210000      0.333333         0.250
+# 2      5  390000      1.000000         1.000
+# 3      4  300000      0.666667         0.625
+```
+
+Both scaled columns now run from 0 to 1, so neither one is larger than the other simply because of its units.
+
+> **Math Note: Min-Max Scaling**
+>
+> The formula for min-max scaling is:
+>
+> x_scaled = (x − min) / (max − min)
+>
+> The smallest value becomes 0, the largest value becomes 1, and every other value falls in between, in proportion to its distance from the smallest value. For example, a price of 300,000 is 150,000 above the minimum, and the full range is 390,000 − 150,000 = 240,000. So its scaled value is 150,000 / 240,000 = 0.625.
+
+**Standardization** is the other common way to scale a column. It uses the z-score from Module 3.5, which measures how many standard deviations each value is from the mean:
+
+```python
+houses['Price_std'] = (houses['Price'] - houses['Price'].mean()) / houses['Price'].std()
+# [-1.07, -0.5, 1.21, 0.36]
+```
+
+After standardization, a column has a mean of 0 and a standard deviation of 1. Min-max scaling is simple and keeps every value between 0 and 1. Standardization is less affected by a single extreme value, because it does not depend only on the minimum and the maximum.
+
+> **Math Note: Features and Targets**
+>
+> In machine learning, the columns a model uses to make a prediction are called **features**. The column the model predicts is called the **target**. For example, a model that predicts a house's price from its number of rooms and its location uses `Rooms` and `Location` as features, and `Price` as the target.
+>
+> The work in this module, including deriving columns, binning, encoding, and scaling, is how analysts prepare features for a model. This preparation is called **feature engineering**.
+
+---
+
 ### AI Prompt: Retrieval Practice
 
 Choosing an encoding is a judgment call with a real trap in it.
@@ -168,6 +214,20 @@ B) It bins each score into one of the three labeled ranges defined by the edges.
 <summary>Answer</summary>
 
 B) One-hot encoding gives each city its own yes/no column, with no implied ordering. Label encoding would falsely suggest `NYC(1) < LA(2)`.
+
+</details>
+
+**4. A column of ages runs from 20 to 60. After min-max scaling, what is the scaled value of an age of 30?**
+
+* A) 0.25
+* B) 0.30
+* C) 0.50
+* D) 30
+
+<details>
+<summary>Answer</summary>
+
+A) The formula is (x − min) / (max − min) = (30 − 20) / (60 − 20) = 10 / 40 = 0.25.
 
 </details>
 
