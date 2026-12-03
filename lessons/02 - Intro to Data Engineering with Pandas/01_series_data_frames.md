@@ -221,6 +221,16 @@ print(df)
 # 2  7  8  9
 ```
 
+> **Math Note: Vectors and Matrices**
+>
+> This is the first **Math Note** in the course. Math Notes explain the mathematical words that data analysts use. You do not need to memorize them, but they will help you read documentation, and they prepare you for machine learning in later courses. All of the Math Notes are collected on the [Math Vocabulary](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/resources/math_vocabulary.md) page.
+>
+> A list of numbers in a fixed order is called a **vector**. A Series of numbers, such as `pd.Series([1, 4, 7])`, is a vector.
+>
+> A rectangular grid of numbers is called a **matrix**. The NumPy array above is a 3 × 3 matrix, because it has 3 rows and 3 columns. The number of rows is always stated first.
+>
+> Data analysts also have names for the parts of a table. Each row is an **observation**: one record, such as one person or one sale. Each column is a **feature**, also called a **variable**: one property that is measured for every observation. Machine learning models usually receive their input as a matrix, with one row for each observation and one column for each feature.
+
 ### The Index and Column Labels
 
 Like a Series, every DataFrame has an **index** that labels each row. Again, this is **not** the same as the row number — it just happens to default to `0, 1, 2, …` when you don't set it. The index is useful for aligning and combining data, which is why you will sometimes see an `ignore_index=True` option later in the course: it tells Pandas to rebuild a clean index after an operation instead of preserving the old labels.
