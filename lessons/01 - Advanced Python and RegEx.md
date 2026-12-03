@@ -12,6 +12,8 @@ By the end of the week, you will be able to take a block of messy text and turn 
 
 This week has two submissions. Part A is a short Kaggle notebook that confirms your notebook environment works. Part B is a pull request to your `python_homework` repository.
 
+**Where this week fits:** This week builds Python tools for the **Get** and **Clean** steps of the [data analysis cycle](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/02%20-%20Intro%20to%20Data%20Engineering%20with%20Pandas.md#the-data-analysis-cycle), which Week 2 introduces.
+
 **Learning Objectives**
 
 This week, I can...
