@@ -6,6 +6,8 @@ Real-world data arrives messy: missing values, numbers stored as text, dates in 
 
 This week's work happens in **Kaggle notebooks**, and your assignment is submitted as a Kaggle notebook.
 
+**Where this week fits:** This week focuses on the **Clean** step of the [data analysis cycle](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/02%20-%20Intro%20to%20Data%20Engineering%20with%20Pandas.md#the-data-analysis-cycle).
+
 **Learning Objectives**
 
 This week, I can...
