@@ -5,7 +5,8 @@
 * Build a chart with Matplotlib's figure and axes objects.
 * Add titles, axis labels, and legends, and arrange multiple plots with subplots.
 * Save a finished chart to an image file.
-* Create statistical plots with Seaborn (correlation heatmap, pair plot).
+* Create statistical plots with Seaborn (correlation heatmap, pair plot, regression plot).
+* Interpret a correlation and a line of best fit, and explain why correlation does not show causation.
 * Apply basic design rules that make a chart clear and honest.
 
 ---
@@ -112,6 +113,14 @@ ax.set_title('Correlation Between Numeric Columns')
 
 `annot=True` writes the numbers in each cell, and `fmt='.2f'` rounds them to two decimals.
 
+> **Math Note: Correlation**
+>
+> The number in each cell of the heatmap is a **correlation coefficient**, usually written as **r**. A value of r = 1 means the two columns fall on a perfect rising straight line. A value of r = −1 means they fall on a perfect falling straight line. A value near 0 means there is no straight-line relationship.
+>
+> Correlation measures only **straight-line** (linear) relationships. Two columns can have a strong curved relationship and still have r near 0. This is one reason to look at a scatter plot as well as the number.
+>
+> **Correlation does not mean causation.** A correlation shows that two columns move together. It does not show that one causes the other. For example, ice cream sales and sunburns are positively correlated, because both increase in hot weather. The hot weather causes both of them, and ice cream does not cause sunburns. When you report a correlation, describe it as a relationship, not as a cause.
+
 **A pair plot** draws a grid of scatter plots for every pair of the columns you list, which is a fast way to scan for relationships:
 
 ```python
@@ -119,6 +128,33 @@ sns.pairplot(titanic, vars=['age', 'fare'], hue='survived')
 ```
 
 The `hue` argument colors each point by a category (here, whether the passenger survived), which can reveal group differences.
+
+**A regression plot** draws a scatter plot together with a **line of best fit**: the straight line that comes closest to all of the points. This example uses Seaborn's built-in restaurant `tips` dataset:
+
+```python
+tips = sns.load_dataset('tips')
+
+fig, ax = plt.subplots()
+sns.regplot(data=tips, x='total_bill', y='tip', ax=ax)
+ax.set_title('Tip Amount vs. Total Bill')
+```
+
+The correlation between `total_bill` and `tip` is about 0.68, a moderately strong positive relationship. The line shows the overall pattern, and the points show how far individual tips are from it.
+
+> **Math Note: The Line of Best Fit**
+>
+> A straight line has the formula:
+>
+> y = mx + b
+>
+> * **x** is the input value. Here, it is the total bill.
+> * **y** is the predicted value. Here, it is the tip.
+> * **m** is the **slope**: how much y changes when x increases by 1.
+> * **b** is the **intercept**: the value of y when x is 0.
+>
+> For the tips data, the line of best fit is approximately tip = 0.105 × total_bill + 0.92. Each additional dollar on the bill adds about 10.5 cents to the predicted tip, so a $30 bill predicts a tip of about 0.105 × 30 + 0.92 ≈ $4.07.
+>
+> Finding the line of best fit from data is called **linear regression**. It is usually the first machine learning model that people learn. The model uses the data to calculate the values of m and b, and then uses the line to make predictions.
 
 ---
 
