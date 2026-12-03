@@ -40,9 +40,6 @@ Write one query that returns, for each department, the **department name**, the 
 
 ---
 
-<!-- ===== NEW MATERIAL (v3) — begin: Part B, Week 8 project milestone ===== -->
-> **🆕 NEW in v3** — *Part B is the Week 8 project milestone from the porting notes, replacing v2's web-scraping capstone increment. It puts the student's own project dataset into SQLite and runs analytical queries — results that feed the Week 10 analysis. Please review, and confirm the "CIL" term used for dataset approval, as in Weeks 5–6.*
-
 # Part B — Final Project Milestone: Data in SQLite
 
 This milestone moves your final project forward. Using the dataset from your Week 5 proposal, you will load it into a SQLite database and run analytical queries against it — the same techniques from this week, applied to your own data. The results feed directly into your Week 10 analysis.
