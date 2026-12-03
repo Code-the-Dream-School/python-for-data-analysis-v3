@@ -8,6 +8,8 @@ You are not starting cold. Your project repository was created with the Week 5 p
 
 **Before you begin, read the [Final Project Overview](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/resources/final_project_overview.md)** for the full two-week arc, the dataset options, and the rubric your work is graded against. The Phase 1 rubric is what this week is evaluated on.
 
+**Where this week fits:** This week you complete the [data analysis cycle](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/02%20-%20Intro%20to%20Data%20Engineering%20with%20Pandas.md#the-data-analysis-cycle) on your own dataset, from the **Ask** step through **Analyze**. Your charts and `summary.md` begin the **Share** step.
+
 **Learning Objectives**
 
 This week, I can...
