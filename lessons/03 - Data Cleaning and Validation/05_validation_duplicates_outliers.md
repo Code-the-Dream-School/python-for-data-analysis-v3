@@ -4,8 +4,9 @@
 
 * Keep an untouched raw copy of your data before cleaning.
 * Validate values against allowed ranges and allowed sets.
+* Write a function that validates one record at a time and reports every problem it finds.
 * Find and remove duplicate rows with `duplicated()` and `drop_duplicates()`.
-* Spot outliers with simple rules and decide whether they're errors or real.
+* Flag outliers with the IQR rule and z-scores, and decide whether they are errors or real.
 
 ---
 
@@ -65,6 +66,71 @@ Surfacing the invalid rows lets you decide what to do — correct a typo (`"Sale
 
 ---
 
+## Validating Records as They Arrive
+
+The checks above run on a whole column after the data is already in a DataFrame. Sometimes data arrives one **record** at a time instead. For example, an API returns one result per request, a scraper reads one item per page element, and a sign-up form submits one person at a time. In Week 1, you also produced records one at a time, as a list of dictionaries.
+
+In these cases, it is useful to check each record at the **boundary** of your program, which is the point where data enters your code. A record that fails the check never reaches your analysis, and you keep a clear report of what was rejected and why.
+
+Write the rules as a function. Using the habits from Module 1.5, give it type hints and a docstring. This function returns a **list of problems**, so an empty list means the record passed every check:
+
+```python
+VALID_DEPARTMENTS = {"Sales", "HR", "Engineering"}
+
+
+def validate_row(row: dict) -> list[str]:
+    """Return a list of problems found in one employee record.
+
+    An empty list means the record passed every check.
+    """
+    problems = []
+    if not 18 <= row["Age"] <= 65:
+        problems.append(f"Age out of range: {row['Age']}")
+    if row["Department"] not in VALID_DEPARTMENTS:
+        problems.append(f"Unknown department: {row['Department']!r}")
+    return problems
+```
+
+The function returns every problem it finds, not only the first one, so you can fix a bad record in one pass. Use it to separate valid records from rejected ones before you build a DataFrame:
+
+```python
+incoming = [
+    {"Name": "Ana", "Age": 34, "Department": "Sales"},
+    {"Name": "Ben", "Age": 150, "Department": "Engineering"},
+    {"Name": "Cy", "Age": 16, "Department": "Salez"},
+    {"Name": "Dee", "Age": 41, "Department": "HR"},
+]
+
+valid = []
+for row in incoming:
+    problems = validate_row(row)
+    if problems:
+        print(f"Rejected {row['Name']}: {'; '.join(problems)}")
+    else:
+        valid.append(row)
+
+df = pd.DataFrame(valid)
+```
+
+```text
+Rejected Ben: Age out of range: 150
+Rejected Cy: Age out of range: 16; Unknown department: 'Salez'
+```
+
+Only Ana and Dee reach the DataFrame. Because `validate_row` is a function, you can also check it with `assert`, as in Module 1.5:
+
+```python
+assert validate_row({"Name": "Ana", "Age": 34, "Department": "Sales"}) == []
+assert len(validate_row({"Name": "Cy", "Age": 16, "Department": "Salez"})) == 2
+```
+
+If your data is already in a DataFrame, `df.to_dict("records")` converts it to a list of dictionaries, one per row, so you can run the same function on it.
+
+> [!Note]
+> Checking data at the boundary is a standard practice in professional Python code. If you continue to Code the Dream's Python for Cloud & AI course, you will use a library called **Pydantic**. With Pydantic, you describe the rules for a record once, as a class, and Pydantic checks every record against those rules for you. The idea is the same as `validate_row`: state the rules clearly, check each record as it enters, and report every problem.
+
+---
+
 ## Removing Duplicates
 
 Duplicate rows inflate counts and skew averages. `duplicated()` flags them and `drop_duplicates()` removes them:
@@ -86,14 +152,85 @@ df = df.drop_duplicates(subset='Name')   # one row per Name
 
 ## Handling Outliers
 
-An **outlier** is a value far from the rest of the data. Unlike a range violation, an outlier is not automatically wrong, which is the key point of this section. A straightforward rule can flag them:
+An **outlier** is a value far from the rest of the data. Unlike a range violation, an outlier is not automatically wrong, which is the key point of this section.
+
+When you know the limits in advance, a fixed rule works, like the age range check earlier in this module. Often you do not know the limits in advance. What counts as an unusually high salary depends on the dataset. In that case, use a rule based on the data itself. This section covers the two most common rules. Both rules only **flag** values for you to examine. They do not decide what to do with them.
+
+### The IQR Rule
+
+Consider these ten salaries:
 
 ```python
-# Replace clearly impossible ages with the median
-df['Age'] = df['Age'].apply(lambda x: df['Age'].median() if x > 100 or x < 0 else x)
+salaries = pd.Series([52000, 48000, 61000, 55000, 58000, 50000, 63000, 47000, 59000, 950000])
 ```
 
-But before you "fix" an outlier, ask whether it's an **error or a real extreme**:
+The **IQR rule** flags any value that is far outside the middle half of the data:
+
+```python
+q1 = salaries.quantile(0.25)   # 50500.0
+q3 = salaries.quantile(0.75)   # 60500.0
+iqr = q3 - q1                  # 10000.0
+
+lower = q1 - 1.5 * iqr         # 35500.0
+upper = q3 + 1.5 * iqr         # 75500.0
+
+salaries[(salaries < lower) | (salaries > upper)]
+# 9    950000
+```
+
+The rule flags the salary of 950,000 and nothing else.
+
+> **Math Note: Quartiles and the IQR**
+>
+> **Quartiles** divide sorted data into four equal parts. The **first quartile (Q1)** is the value below which 25% of the data falls. The **third quartile (Q3)** is the value below which 75% of the data falls. These are the `25%` and `75%` rows in the `describe()` output from Week 2.
+>
+> The **interquartile range (IQR)** is the distance between them:
+>
+> IQR = Q3 − Q1
+>
+> The IQR is the width of the middle half of the data. The IQR rule flags any value more than 1.5 × IQR below Q1 or above Q3. The number 1.5 is a widely used convention, not a law of mathematics. A larger number flags fewer values.
+>
+> Like the median (Module 3.1), quartiles are not pulled much by extreme values. That makes the IQR rule reliable even when the data contains a very large outlier.
+
+### Z-Scores
+
+A **z-score** measures how far a value is from the mean, counted in standard deviations:
+
+```python
+z = (salaries - salaries.mean()) / salaries.std()
+```
+
+A common rule flags values whose z-score is greater than 3 or less than −3:
+
+```python
+salaries[z.abs() > 3]
+# (empty: no values flagged)
+```
+
+> **Math Note: The Z-Score**
+>
+> The formula for a z-score is:
+>
+> z = (x − μ) / σ
+>
+> * **x** is one value from the data.
+> * **μ** (the Greek letter *mu*) is the mean of the data.
+> * **σ** (the Greek letter *sigma*) is the standard deviation. The standard deviation measures how far values typically are from the mean.
+>
+> A z-score of 0 means the value equals the mean. A z-score of 2 means the value is two standard deviations above the mean, and −2 means two standard deviations below it.
+>
+> In machine learning, this same calculation is called **standardization**. It is used to put columns with very different ranges, such as age and salary, on the same scale.
+
+Notice that the z-score rule did **not** flag the salary of 950,000. Its z-score is only 2.85. The outlier is so large that it pulls the mean up to 144,300 and makes the standard deviation very large. The outlier makes itself look less unusual. This effect is strongest in small datasets.
+
+Use this guideline to choose a rule:
+
+* Use the **IQR rule** for small datasets, or when you expect very extreme values. It is the safer default.
+* Use **z-scores** for large datasets whose values are spread fairly evenly around the mean. In these datasets, the mean and standard deviation are stable.
+
+### Error or Real Extreme?
+
+After a rule flags a value, and before you "fix" it, ask whether it is an **error or a real extreme**:
 
 * A recorded age of `150` is an error — no one is 150. Replace or remove it.
 * A customer who spent 100× the average might be a real high-value customer. Deleting them would erase your most important data point.
@@ -159,6 +296,34 @@ B) Outliers aren't automatically errors. Flag it, then use domain judgment — d
 
 </details>
 
+**4. A dataset of 10 house prices contains one mansion priced 40 times higher than the others. Which rule is more likely to flag it, and why?**
+
+* A) The z-score rule, because it uses the mean
+* B) The IQR rule, because quartiles are not pulled much by one extreme value
+* C) Both rules always flag the same values
+* D) Neither rule, because 12 values is too few to have outliers
+
+<details>
+<summary>Answer</summary>
+
+B) The mansion pulls the mean up and makes the standard deviation large, which shrinks its own z-score. Quartiles depend on the middle of the sorted data, so the IQR rule still flags the mansion.
+
+</details>
+
+**5. `validate_row(record)` returns `[]`. What does this mean?**
+
+* A) The function failed to run
+* B) The record passed every check
+* C) The record has no fields
+* D) The record should be rejected
+
+<details>
+<summary>Answer</summary>
+
+B) The function returns a list of problems, so an empty list means it found no problems.
+
+</details>
+
 ---
 
 ## Further Reading
@@ -166,3 +331,6 @@ B) Outliers aren't automatically errors. Flag it, then use domain judgment — d
 * [`DataFrame.drop_duplicates` documentation](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html)
 * [`Series.isin` documentation](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html)
 * [`DataFrame.copy` documentation](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html)
+* [`Series.quantile` documentation](https://pandas.pydata.org/docs/reference/api/pandas.Series.quantile.html)
+* [Khan Academy: Interquartile range (IQR)](https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/interquartile-range-iqr/a/interquartile-range-review)
+* [Khan Academy: Z-scores review](https://www.khanacademy.org/math/statistics-probability/modeling-distributions-of-data/z-scores/a/z-scores-review)
