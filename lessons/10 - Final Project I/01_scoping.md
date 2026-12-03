@@ -26,13 +26,12 @@ An **insight** is a finding supported by the data, stated in words — not just 
 
 ## Plan the Notebook Structure
 
-Sketch the sections your notebook will have before you write them. A dependable structure is:
+Your notebook follows the data analysis cycle from Week 2. This module is the **Ask** step: you sharpen the question that the rest of the project answers. Sketch sections for the remaining steps before you write them:
 
-1. **Load** the dataset and take a first look.
-2. **Clean** it, documenting decisions (Module 10.2).
-3. **Analyze** it — aggregations, derived features, and the queries from your Week 8 milestone (Module 10.3).
-4. **Visualize** each finding.
-5. **Summarize** the findings in `summary.md` (Module 10.4).
+1. **Get and Understand**: load the dataset and take a first look (Module 10.2).
+2. **Clean**: clean the data, documenting each decision (Module 10.2).
+3. **Analyze**: use aggregations, derived features, and the queries from your Week 8 milestone (Module 10.3).
+4. **Share**: visualize each finding (Module 10.3), and summarize the findings in `summary.md` (Module 10.4).
 
 Having this outline means each later module fills in a section you have already planned.
 

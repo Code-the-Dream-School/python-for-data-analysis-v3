@@ -11,7 +11,7 @@ Work in a Kaggle notebook, using the dataset from your Week 5 proposal.
 - Load your dataset with **Add Input** and take a first look (`shape`, `head`, `info`, `describe`, `value_counts`).
 - Clean the data using the Week 3 tools: handle missing values, fix data types, standardize text, and remove duplicates as your data requires.
 - **Document each cleaning decision in a markdown cell**, explaining what you did and why.
-- Save the cleaned data to a file (for example, `cleaned_data.csv`) to commit to your project repository.
+- Save the cleaned data as a CSV file, and commit it to your project repository as `data/cleaned_data.csv`.
 
 ### Analysis
 

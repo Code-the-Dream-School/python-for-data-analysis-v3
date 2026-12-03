@@ -8,16 +8,63 @@ With the layout planned (Module 11.1), this module builds it. You are applying W
 
 ## Set Up the Project and Read the Data
 
-Work in your project repository, in a file such as `streamlit_app.py`. Read the cleaned data you committed in Week 10 rather than re-cleaning it:
+Your project repository started from Code the Dream's starter, so it already contains the files you need:
+
+* `streamlit_app.py` draws the dashboard page.
+* `data.py` holds the functions that load and filter your data.
+* `data/cleaned_data.csv` is the cleaned dataset you committed in Week 10.
+
+This is the structure from Module 9.4. The code that prepares data lives in `data.py`, and `streamlit_app.py` only draws the page. The starter's `data.py` already includes a function that reads your cleaned data:
+
+```python
+from pathlib import Path
+
+import pandas as pd
+
+DATA_PATH = Path(__file__).parent / "data" / "cleaned_data.csv"
+
+
+def load_data() -> pd.DataFrame:
+    """Read the cleaned dataset committed in Week 10."""
+    return pd.read_csv(DATA_PATH)
+```
+
+`DATA_PATH` uses `pathlib` from Week 1. `Path(__file__).parent` is the folder that contains `data.py`, so the app finds the CSV file no matter which folder you start it from. This prevents a common "file not found" error after you deploy. Because the CSV file is in your repository, it will also be available when you deploy (Module 11.3).
+
+Reading the already-cleaned data keeps the dashboard focused on presentation, not cleaning. Do not repeat your Week 10 cleaning here.
+
+Add a function to `data.py` for each way your dashboard filters the data. Give each one type hints and a docstring (Module 1.5):
+
+```python
+def filter_by_region(df: pd.DataFrame, region: str) -> pd.DataFrame:
+    """Return only the rows for one region."""
+    return df[df["region"] == region]
+```
+
+Then import your functions at the top of `streamlit_app.py`:
 
 ```python
 import streamlit as st
-import pandas as pd
 
-df = pd.read_csv("cleaned_data.csv")
+from data import filter_by_region, load_data
+
+df = load_data()
 ```
 
-Because the file is in your repository, it will also be available when you deploy (Module 11.3). Reading the already-cleaned data keeps the dashboard code focused on presentation, not cleaning.
+Change the column name and function name to match your own dataset.
+
+**Optional: test your data functions.** Because `data.py` does not import Streamlit, you can check its functions with pytest, as in Module 6.5. Install pytest locally with `pip install pytest`. You do not need to add it to `requirements.txt`, because the deployed app does not run tests.
+
+```python
+# test_data.py
+from data import filter_by_region, load_data
+
+
+def test_filter_by_region_keeps_only_that_region():
+    df = load_data()
+    east = filter_by_region(df, "East")
+    assert set(east["region"]) == {"East"}
+```
 
 ## Wire Filters to Output
 
@@ -28,7 +75,7 @@ st.title("...")
 
 # Sidebar filter
 choice = st.sidebar.selectbox("Region", df["region"].unique())
-filtered = df[df["region"] == choice]
+filtered = filter_by_region(df, choice)
 
 # Metrics for the current selection
 col1, col2 = st.columns(2)
@@ -51,8 +98,8 @@ A dashboard is used by someone who did not write it, so make it self-explanatory
 
 ## Stage Checklist
 
-- [ ] Create `streamlit_app.py` in your project repository.
-- [ ] Read the cleaned data committed in Week 10.
+- [ ] Confirm `data/cleaned_data.csv` is in your project repository, and that `load_data()` reads it.
+- [ ] Add a filter function to `data.py` for each filter your dashboard uses, with type hints and a docstring.
 - [ ] Add the title and a one-sentence description.
 - [ ] Add the sidebar filter(s) and compute the filtered DataFrame.
 - [ ] Add the metrics and at least one chart, all driven by the filtered data.
