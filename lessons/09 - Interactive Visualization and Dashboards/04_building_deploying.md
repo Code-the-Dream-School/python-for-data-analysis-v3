@@ -46,6 +46,65 @@ When the user picks a different product in the sidebar, the whole script reruns:
 
 ---
 
+## Keeping Data Code Separate from the Page
+
+The script above mixes two kinds of code. Some lines prepare the data: they build the DataFrame and select a product's row. Other lines draw the page: the title, the widgets, the metrics, and the chart. As a dashboard grows, it helps to separate these, just as you separated cleaning from scraping in Module 6.5.
+
+Move the data code into its own module, `data.py`, in the same folder as the app:
+
+```python
+"""Load and filter the product data for the dashboard."""
+import pandas as pd
+
+
+def load_products() -> pd.DataFrame:
+    """Return the sales and profit for each product."""
+    return pd.DataFrame({
+        "Product": ["A", "B", "C", "D"],
+        "Sales":   [420, 380, 210, 150],
+        "Profit":  [80, 60, 45, 30],
+    })
+
+
+def filter_products(df: pd.DataFrame, product: str) -> pd.DataFrame:
+    """Return only the rows for one product."""
+    return df[df["Product"] == product]
+```
+
+Then the app imports those functions and only draws the page:
+
+```python
+import plotly.express as px
+import streamlit as st
+
+from data import filter_products, load_products
+
+df = load_products()
+
+st.title("Product Dashboard")
+
+product = st.sidebar.selectbox("Product", df["Product"].unique())
+row = filter_products(df, product)
+
+col1, col2 = st.columns(2)
+col1.metric("Sales", f"${row['Sales'].values[0]:,}")
+col2.metric("Profit", f"${row['Profit'].values[0]:,}")
+
+st.subheader("All Products")
+fig = px.bar(df, x="Product", y=["Sales", "Profit"], barmode="group")
+st.plotly_chart(fig)
+```
+
+The dashboard behaves exactly the same. The benefit is in the code:
+
+* `data.py` does not import Streamlit, so you can check its functions with `assert` or pytest (Modules 1.5 and 6.5) without starting the app.
+* The app file is shorter and reads like a description of the page.
+* When the data changes, for example when you switch from a sample DataFrame to a CSV file, you edit only `data.py`.
+
+You do not need this structure for a dashboard this small. You will use it in Week 11, where your project dashboard reads real data.
+
+---
+
 ## Deploying to Streamlit Community Cloud
 
 An app on your own computer is only visible to you. **Streamlit Community Cloud** hosts a Streamlit app for free and gives it a public URL. It deploys directly from a GitHub repository.
