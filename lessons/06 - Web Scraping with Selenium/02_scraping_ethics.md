@@ -32,6 +32,17 @@ Before scraping any site, read its `robots.txt` and stay within what it allows.
 
 **Activity:** Open [Wikipedia's robots.txt](https://en.wikipedia.org/robots.txt). Identify which sections are restricted, and notice that some rules apply to specific user agents. Consider why a site might restrict those particular sections.
 
+Now open [books.toscrape.com/robots.txt](https://books.toscrape.com/robots.txt). This URL returns a "Not Found" page, because the site has no `robots.txt` file. A missing `robots.txt` means the site states no rules for automated programs. You still need to check the site's terms, which the next section covers. Books to Scrape is a demo bookstore built for scraping practice, and its homepage says so directly. You will use it in this week's examples and assignment.
+
+Some sites block all automated access with these two lines:
+
+```text
+User-agent: *
+Disallow: /
+```
+
+`Disallow: /` covers every page on the site. Many sites have added rules like this in response to heavy traffic from AI bots. A site can change its policy at any time, so a site that allowed scraping last year may forbid it today. Check `robots.txt` every time you start a project.
+
 ---
 
 ## Terms of Service
