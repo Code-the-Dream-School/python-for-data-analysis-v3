@@ -19,6 +19,56 @@ df = pd.read_csv("cleaned_data.csv")
 
 Because the file is in your repository, it will also be available when you deploy (Module 11.3). Reading the already-cleaned data keeps the dashboard code focused on presentation, not cleaning.
 
+### Recommended: Put the Data Code in `data.py`
+
+As in Module 9.4, you can keep the code that loads and filters data in its own module. This is recommended for your project, but it is not required. Create `data.py` next to `streamlit_app.py`:
+
+```python
+"""Load and filter the project data for the dashboard."""
+from pathlib import Path
+
+import pandas as pd
+
+DATA_PATH = Path(__file__).parent / "cleaned_data.csv"
+
+
+def load_data() -> pd.DataFrame:
+    """Read the cleaned dataset committed in Week 10."""
+    return pd.read_csv(DATA_PATH)
+
+
+def filter_by_region(df: pd.DataFrame, region: str) -> pd.DataFrame:
+    """Return only the rows for one region."""
+    return df[df["region"] == region]
+```
+
+`DATA_PATH` uses `pathlib` from Week 1. `Path(__file__).parent` is the folder that contains `data.py`, so the app finds the CSV file no matter which folder you start it from. This prevents a common "file not found" error after you deploy.
+
+Then import the functions at the top of `streamlit_app.py`:
+
+```python
+import streamlit as st
+
+from data import filter_by_region, load_data
+
+df = load_data()
+```
+
+Use the filter function in the next step in place of filtering inline. Because `data.py` does not import Streamlit, you can also check its functions with pytest, as in Module 6.5. This is optional:
+
+```python
+# test_data.py
+from data import filter_by_region, load_data
+
+
+def test_filter_by_region_keeps_only_that_region():
+    df = load_data()
+    east = filter_by_region(df, "East")
+    assert set(east["region"]) == {"East"}
+```
+
+Change the column name and the region value to match your own dataset.
+
 ## Wire Filters to Output
 
 Build the page in the order you sketched: title, sidebar filters, metrics, then charts. The core pattern is the one from Week 9.3 — a filter value selects rows, and everything below recomputes from the filtered data:
