@@ -134,30 +134,6 @@ The `hue` argument colors each point by a category (here, whether the passenger 
 ```python
 tips = sns.load_dataset('tips')
 
-fig, ax = plt.subplots()
-sns.regplot(data=tips, x='total_bill', y='tip', ax=ax)
-ax.set_title('Tip Amount vs. Total Bill')
-```
-
-The correlation between `total_bill` and `tip` is about 0.68, a moderately strong positive relationship. The line shows the overall pattern, and the points show how far individual tips are from it.
-
-> **Math Note: The Line of Best Fit**
->
-> A straight line has the formula:
->
-> y = mx + b
->
-> * **x** is the input value. Here, it is the total bill.
-> * **y** is the predicted value. Here, it is the tip.
-> * **m** is the **slope**: how much y changes when x increases by 1.
-> * **b** is the **intercept**: the value of y when x is 0.
->
-> For the tips data, the line of best fit is approximately tip = 0.105 × total_bill + 0.92. Each additional dollar on the bill adds about 10.5 cents to the predicted tip, so a $30 bill predicts a tip of about 0.105 × 30 + 0.92 ≈ $4.07.
->
-> Finding the line of best fit from data is called **linear regression**. It is usually the first machine learning model that people learn. The model uses the data to calculate the values of m and b, and then uses the line to make predictions.
-
----
-
 ## Design Rules for Clear, Honest Charts
 
 Good customization is not decoration — it is making the chart accurate and easy to read. A few rules cover most cases:

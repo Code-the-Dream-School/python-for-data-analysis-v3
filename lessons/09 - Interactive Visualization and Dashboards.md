@@ -6,6 +6,8 @@ Week 5 covered static charts for reports. This week you build **interactive** vi
 
 This week's work runs **locally in your `python_homework` repository**, not in Kaggle, because you build and run a Streamlit app on your computer. Your assignment is submitted as a pull request.
 
+**Where this week fits:** This week focuses on the **Share** step of the [data analysis cycle](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/02%20-%20Intro%20to%20Data%20Engineering%20with%20Pandas.md#the-data-analysis-cycle).
+
 **Learning Objectives**
 
 This week, I can...

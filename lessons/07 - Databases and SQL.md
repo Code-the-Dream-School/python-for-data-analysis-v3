@@ -6,6 +6,8 @@ You have stored data in CSV files and, briefly, in a SQLite file at the end of W
 
 This week's work happens in **Kaggle notebooks**, using Python's built-in `sqlite3` module. Your assignment is submitted as a Kaggle notebook.
 
+**Where this week fits:** This week focuses on the **Get** step of the [data analysis cycle](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/02%20-%20Intro%20to%20Data%20Engineering%20with%20Pandas.md#the-data-analysis-cycle): storing data in a database and retrieving exactly the data you need.
+
 **Learning Objectives**
 
 This week, I can...

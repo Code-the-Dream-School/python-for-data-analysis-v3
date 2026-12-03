@@ -8,6 +8,8 @@ This week also begins the **final project**. Alongside the visualization assignm
 
 This week's visualization work happens in **Kaggle notebooks**. You have two submissions this week: the Kaggle assignment and the project proposal (submitted as a pull request).
 
+**Where this week fits:** This week focuses on the **Understand** and **Share** steps of the [data analysis cycle](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/02%20-%20Intro%20to%20Data%20Engineering%20with%20Pandas.md#the-data-analysis-cycle). Your project proposal is also the **Ask** step for your final project.
+
 **Learning Objectives**
 
 This week, I can...
