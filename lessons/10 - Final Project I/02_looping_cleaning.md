@@ -25,7 +25,7 @@ After each meaningful step, add a **markdown cell** explaining what you did and 
 
 ## Save the Cleaned Data
 
-You will need the cleaned dataset again in Phase 2, for the dashboard. Save it to a file (for example, `cleaned_data.csv`) so you can commit it to your project repository. Committing the cleaned data is part of this week's pull request submission.
+You will need the cleaned dataset again in Phase 2, for the dashboard. Save it as a CSV file with `to_csv("cleaned_data.csv", index=False)`, download it from your notebook's output files, and commit it to your project repository as `data/cleaned_data.csv`. The starter repository already has a `data/` folder for it. Committing the cleaned data is part of this week's pull request submission.
 
 ---
 
