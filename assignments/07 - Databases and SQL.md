@@ -68,7 +68,8 @@ Now read data out of your database and summarize it with Pandas (Module 7.5).
 4. Sort the result by magazine name.
 5. Write the summary to a CSV file named `subscribers_by_magazine.csv`.
 
-> As you will see in Week 8, the grouping and counting in this task can also be done directly in SQL, often more efficiently. The concepts of Pandas and SQL overlap closely — this task does the summary in Pandas so you can compare the two approaches next week.
+> [!Note]
+>  As you will see in Week 8, the grouping and counting in this task can also be done directly in SQL, often more efficiently. The concepts of Pandas and SQL overlap closely — this task does the summary in Pandas so you can compare the two approaches next week.
 
 ---
 
