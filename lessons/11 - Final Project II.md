@@ -6,6 +6,8 @@ This is Phase 2, the final week of the course. Last week you produced an analysi
 
 **Before you begin, review the [Final Project Overview](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/resources/final_project_overview.md)** for the full arc and the rubric. This week is graded against the **Phase 2 rubric**.
 
+**Where this week fits:** This week finishes the **Share** step of the [data analysis cycle](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/02%20-%20Intro%20to%20Data%20Engineering%20with%20Pandas.md#the-data-analysis-cycle) for your project, with a dashboard and a presentation.
+
 **Learning Objectives**
 
 This week, I can...
