@@ -24,6 +24,7 @@ df = pd.DataFrame({
 })
 ```
 
+> [!Note]
 > **Kaggle tip:** In a notebook, you don't always need `print()`. If a DataFrame (or `df.head()`) is the **last line** of a cell, Kaggle displays it as a nicely formatted table. Use `print()` when you want to show several things from one cell.
 
 ---
@@ -68,6 +69,7 @@ df.tail(2)
 * the number of **non-null** values in each column, and
 * the memory the DataFrame uses.
 
+> [!Note]
 > "Null" means having no value or amounting to nothing. A null value means the data is missing. Note that zero is not a null value - zero is a number, and null would mean no number is present.
 
 ```python
