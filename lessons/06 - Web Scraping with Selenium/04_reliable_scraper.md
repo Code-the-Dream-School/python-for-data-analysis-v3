@@ -9,7 +9,7 @@
 
 ---
 
-A scraper that works once, on one page, on one day, is a start. A reliable scraper handles the things that go wrong: pages that fail to load, elements that are missing, sites that change their layout, and the need to collect many pages without overloading the server. This module turns the Durham County Library example from Module 6.3 into a scraper you can depend on, and saves its results.
+A scraper that works once, on one page, on one day, is a start. A reliable scraper handles the things that go wrong: pages that fail to load, elements that are missing, sites that change their layout, and the need to collect many pages without overloading the server. This module turns the Books to Scrape example from Module 6.3 into a scraper you can depend on, and saves its results.
 
 ---
 
@@ -32,20 +32,22 @@ finally:
 **Failures that do *not* raise.** When a page returns an error code like 404 (not found) or 500 (server error), Selenium does **not** raise an exception — it simply loads an error page. Check that you actually got the page you expected, for example by confirming `driver.title` or the presence of an element you know should be there:
 
 ```python
-if "Search Results" not in driver.title:
+if "Books to Scrape" not in driver.title:
     print("The expected page did not load.")
 ```
 
-Individual elements can also be missing — a book with no listed author, for instance. Guard those with a `try`/`except` so one missing field does not stop the whole scrape:
+Individual elements can also be missing. On a real store, for example, a book might have no stock information. Guard those with a `try`/`except` so one missing field does not stop the whole scrape:
 
 ```python
 from selenium.common.exceptions import NoSuchElementException
 
 try:
-    format_year = item.find_element(By.CSS_SELECTOR, 'div.format-info span').text
+    availability = article.find_element(By.CSS_SELECTOR, 'p.availability').text
 except NoSuchElementException:
-    format_year = None
+    availability = None
 ```
+
+Books to Scrape is a tidy practice site, so you may not see a missing field there. Write the guard anyway. Real sites are rarely this consistent, and the guard costs only a few lines.
 
 ---
 
@@ -62,7 +64,25 @@ for page_url in page_urls:
     sleep(2)   # wait two seconds before the next page
 ```
 
-A search result often spans many pages. To collect all of them, find the "next page" link and follow it in a loop, pausing each time — and stop when there is no next page. Always keep the delay: rapid, back-to-back requests place a heavy load on the server and may get you blocked.
+A list of results often spans many pages. To collect all of them, find the "next page" link and follow it in a loop, pausing each time. Stop when there is no next page. Always keep the delay, because rapid, back-to-back requests place a heavy load on the server and may get you blocked.
+
+On Books to Scrape, the "next" link is an `<a>` inside `<li class="next">`. The last page has no such link, so `find_elements` returns an empty list there:
+
+```python
+driver.get("https://books.toscrape.com/")
+
+while True:
+    # ... extract the books on this page ...
+
+    next_links = driver.find_elements(By.CSS_SELECTOR, 'li.next a')
+    if not next_links:
+        break                                   # no "next" link: this is the last page
+    next_url = next_links[0].get_attribute('href')
+    sleep(2)                                    # pause before requesting the next page
+    driver.get(next_url)
+```
+
+This code uses `find_elements` (plural) because it returns an empty list when nothing matches. `find_element` (singular) would raise an exception instead. Also notice that `get_attribute('href')` returns the complete URL, even when the HTML contains a shorter relative link such as `page-3.html`.
 
 ---
 
