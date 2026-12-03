@@ -133,6 +133,7 @@ The `hue` argument colors each point by a category (here, whether the passenger 
 
 ```python
 tips = sns.load_dataset('tips')
+```
 
 ## Design Rules for Clear, Honest Charts
 
@@ -145,7 +146,6 @@ Good customization is not decoration — it is making the chart accurate and eas
 * **Remove clutter.** Drop gridlines, borders, and decorations that do not help the reader understand the data. Every element should serve the message.
 
 The test for a finished chart is whether someone unfamiliar with the data could read it correctly without your explanation.
-<!-- ===== NEW MATERIAL (v3) — end ===== -->
 
 ---
 
