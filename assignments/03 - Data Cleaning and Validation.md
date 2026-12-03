@@ -165,10 +165,11 @@ customers = pd.DataFrame(messy)
 3. **Fix types and placeholders.** Convert `age` and `spend` to numeric and `signup_date` to a real datetime, turning placeholders (`'unknown'`, `'N/A'`) and impossible dates (`'Feb 30'`) into proper missing values along the way.
 4. **Standardize text.** Clean `name` and `city` so that casing, whitespace, and abbreviations (`'NYC'`, `'LA'`, `'chicago '`) collapse into consistent values. Confirm with `value_counts()`.
 5. **Remove duplicates.** The customer with `customer_id` 103 appears twice — decide how to handle it.
-6. **Validate and handle outliers.** Ages should be plausible (say, 18–100) and `spend` shouldn't be negative. Decide what to do with the `age` of 150 and the `spend` of 9,999,999 — and say whether you treated each as an error or a real extreme.
+6. **Validate and handle outliers.** Ages should be plausible (say, 18–100) and `spend` shouldn't be negative. Decide what to do with the `age` of 150 and the `spend` of 9,999,999 — and say whether you treated each as an error or a real extreme. **Optional:** use the IQR rule (Module 3.5) on `spend` to confirm which values it flags.
 7. **Handle remaining missing values**, filling or dropping with a justification for each choice.
 8. **Derive a new column.** Add a `spend_band` column (`'Low'` / `'Medium'` / `'High'`) using `.apply()` or `.map()` with a rule of your choosing.
 9. **Finish with a short markdown reflection:** what the biggest problems were, which decisions were judgment calls, and how you'd automate this cleaning if the file arrived every week.
+10. **Optional: validate each record.** Write a `validate_row(row: dict) -> list[str]` function with a docstring, as in Module 3.5. It should return a list of every problem in one customer record, such as an implausible `age` or a negative `spend`. Run it on each record of your **cleaned** DataFrame (use `customers.to_dict("records")`, or the name of your cleaned DataFrame), and print any problems found for each `customer_id`. Every record should pass. If one does not, explain why in a markdown cell. Add at least one `assert` check for a valid record and one for an invalid record that you write by hand.
 
 Print the cleaned DataFrame and a final `isna().sum()` so your reviewer can see the end state.
 
