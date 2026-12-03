@@ -22,19 +22,21 @@ This assignment runs locally in your `python_homework` repository (not Kaggle), 
 
 You will scrape a small dataset from this practice site:
 
-- **[books.toscrape.com](http://books.toscrape.com/)** — a sandbox built specifically for scraping practice. It lists 1,000 books across many pages, each with a title, price, star rating, and availability. Because it exists for practice, there are no ethical concerns, and its layout is stable.
+- **[books.toscrape.com](https://books.toscrape.com/)**: a sandbox built specifically for scraping practice. It lists 1,000 books across 50 pages, and each book has a title, price, star rating, and availability. Because it exists for practice, there are no ethical concerns, and its layout is stable.
 
 Apply Module 6.2 before writing code:
 
-1. Read the site's `robots.txt` and confirm the pages you want are allowed.
-2. Check the site's terms of service.
+1. Open [books.toscrape.com/robots.txt](https://books.toscrape.com/robots.txt). You should see a "Not Found" page, because this site has no `robots.txt` file. Record that no `robots.txt` rules apply.
+2. Check the site's terms. Books to Scrape has no terms of service page. Instead, its homepage states that it is a demo website for web scraping. Record this.
 3. Confirm the data is not personal data.
 
-Write down what you found — you will include it in your README.
+Write down what you found. You will include it in your README.
 
 ### **Step 2: Inspect the Page**
 
 Using your browser's developer tools (Module 6.1), find the elements that hold the data you want. For each field you plan to collect, note the tag and the class or attribute that identifies it. A good target is each book's **title**, **price**, **rating**, and **availability**.
+
+Module 6.3 walks through title, price, and rating. Remember that long titles are shortened on the page, so collect the full title from the link's `title` attribute. The rating is stored in a class name, not as text.
 
 ### **Step 3: Scrape the Data**
 
@@ -78,7 +80,7 @@ Create a `README.md` in your `assignment6` folder that documents the project:
 ### **Optional Stretch**
 
 - Scrape **all** available pages rather than a fixed number, stopping automatically when there is no next page (keep the delay between pages).
-- Try a JavaScript-rendered page, such as [quotes.toscrape.com/js](http://quotes.toscrape.com/js/), and use `WebDriverWait` to wait for the content to load before scraping (Module 6.3).
+- Try a JavaScript-rendered page, such as [quotes.toscrape.com/js](https://quotes.toscrape.com/js/), and use `WebDriverWait` to wait for the content to load before scraping (Module 6.3).
 
 ---
 
