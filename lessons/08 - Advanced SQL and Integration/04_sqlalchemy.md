@@ -74,7 +74,7 @@ Use `begin()` whenever the statement changes the database (`INSERT`, `UPDATE`, `
 
 Everything above is SQLAlchemy's **Core** interface — you still write SQL. SQLAlchemy also includes an **Object-Relational Mapper (ORM)**, which lets you describe a table as a Python **class**.
 
-> **This section is a demonstration only.** The ORM is shown here so you can see the connection to what you already know. It is **not** used in this week's assignment or in the final project, and you will not write ORM classes in this course. The point is simply that a class is another way to write a table you already know how to create.
+> **This section is a demonstration only.**
 
 In Week 7 you created tables with `CREATE TABLE`. Here is a small schema written both ways. On the left is the SQL you know; on the right is the ORM class form:
 
@@ -112,7 +112,7 @@ print(inspect(engine).get_table_names())   # ['magazines', 'publishers']
 `Base.metadata.create_all(engine)` reads the classes and creates the corresponding tables, and `inspect(engine).get_table_names()` confirms they exist. Compare the `Magazine` class to the `CREATE TABLE magazines` statement above: each `mapped_column` matches one column definition. The class is a second notation for the same table — not a new abstraction to learn now.
 
 > [!Note]
-> **You have seen this pattern before.** In Module 6.5, you wrote a `Book` dataclass that listed the fields of one scraped record and their types. The `Magazine` class does the same job for one row of the `magazines` table. Each attribute names a column and describes what it may hold. The ORM adds database rules to each column, such as `primary_key=True` and `nullable=False`, which match the constraints you wrote in Week 7.
+> **You have seen this pattern before!** In Module 6.5, you wrote a `Book` dataclass that listed the fields of one scraped record and their types. The `Magazine` class does the same job for one row of the `magazines` table. Each attribute names a column and describes what it may hold. The ORM adds database rules to each column, such as `primary_key=True` and `nullable=False`, which match the constraints you wrote in Week 7.
 >
 > Describing a record as a class, with each field and its rules, is one of the most common patterns in professional Python. If you continue to Code the Dream's Python for Cloud & AI course, you will use the same pattern with Pydantic. There, you describe the fields of a record as a class, and Pydantic checks that incoming data follows those rules. This is the validation idea from Module 3.5, written as a class.
 
