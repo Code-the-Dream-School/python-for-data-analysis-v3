@@ -173,6 +173,7 @@ customers = pd.DataFrame(messy)
 
 Print the cleaned DataFrame and a final `isna().sum()` so your reviewer can see the end state.
 
+> [!Note]
 > There isn't one "correct" cleaned dataset here — reasonable people would make different calls on the outliers and the missing city. What's being assessed is that your choices are sensible **and clearly explained**.
 
 ---
