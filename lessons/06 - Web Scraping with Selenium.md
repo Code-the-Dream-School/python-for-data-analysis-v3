@@ -8,6 +8,8 @@ All of this week's examples use [Books to Scrape](https://books.toscrape.com/), 
 
 This week's work runs **locally in your `python_homework` repository**, not in Kaggle, because Selenium launches a real web browser on your computer. Your assignment is a small scraping project organized into three modules, submitted as a pull request.
 
+**Where this week fits:** This week focuses on the **Get** step of the [data analysis cycle](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/02%20-%20Intro%20to%20Data%20Engineering%20with%20Pandas.md#the-data-analysis-cycle).
+
 **Learning Objectives**
 
 This week, I can...
