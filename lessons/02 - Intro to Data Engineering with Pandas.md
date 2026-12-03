@@ -6,6 +6,8 @@ Last week you sharpened your core Python and learned to pull fields out of messy
 
 All of this week's work happens in **Kaggle notebooks**, where Pandas comes pre-installed. Your assignment is submitted as a Kaggle notebook.
 
+**Where this week fits:** This week introduces the [data analysis cycle](#the-data-analysis-cycle) and focuses on its **Get** and **Understand** steps.
+
 **Learning Objectives**
 
 This week, I can...
@@ -14,6 +16,32 @@ This week, I can...
 * Load data into a DataFrame from CSV files, JSON files, dictionaries, and a web API, and save results back to CSV.
 * Inspect an unfamiliar dataset with a repeatable first-look routine (`shape`, `head`, `info`, `describe`, `value_counts`).
 * Select and filter the exact rows, columns, and cells I need, and count missing values with `isna().sum()`.
+
+## The Data Analysis Cycle
+
+Before you learn Pandas, look at the whole job. Most data analysis follows the same six steps:
+
+1. **Ask.** Define the problem as a specific question that data can answer. "Which product categories are most profitable in each region?" is a question you can answer with data. "What is interesting about our sales?" is too broad to answer.
+2. **Get.** Collect the data and load it into your program. Data can come from files, APIs, web pages, or databases.
+3. **Understand.** Inspect and explore the data before you change it. Learn its size, its columns and their types, and where values are missing.
+4. **Clean.** Fix the problems you found, such as missing values, wrong types, inconsistent text, duplicates, and impossible values.
+5. **Analyze.** Summarize, compare, and combine the data to answer the question.
+6. **Share.** Communicate what you found with charts and plain-language writing, so that other people can understand and act on it.
+
+These steps form a cycle, not a straight line, and you will often return to an earlier step. Exploring the data shows you problems to clean, and cleaning shows you more to explore. A finding in your analysis often raises a new question, which starts the cycle again.
+
+Each week of this course teaches tools for one or more of these steps:
+
+| Step | Weeks |
+|---|---|
+| Ask | 5 (project proposal) and 10 |
+| Get | 1, 2, 6, 7, and 8 |
+| Understand | 2 and 5 |
+| Clean | 1 and 3 |
+| Analyze | 4 and 8 |
+| Share | 5, 9, 10, and 11 |
+
+In the final project in Weeks 10 and 11, you complete the whole cycle on a dataset you choose. Each week's landing page begins by naming the steps that week focuses on.
 
 ## Topics
 
