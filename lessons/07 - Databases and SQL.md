@@ -1,46 +1,46 @@
-# Lesson 7 — Databases and SQL
+# Lesson 8 — Advanced SQL and Integration
 
 **Lesson Overview**
 
-You have stored data in CSV files and, briefly, in a SQLite file at the end of Week 6. This week you learn what a database really is and how to work with one. A **relational database** stores structured, interrelated data across linked tables, enforces rules that keep the data consistent, and lets you query it precisely with **SQL**. You will start with the concepts: tables, keys, associations, constraints, and transactions. Then you'll build a database in code, query it, join tables, modify data, and finally connect SQL to Pandas so that the database becomes a source for your analysis. By the end you can create a database, populate it, and pull exactly the data you need into a DataFrame.
+Week 7 covered the fundamentals of databases and SQL. This week goes deeper into the analytical side of SQL and into how databases fit into a data project. You will write more capable queries and use SQLite's date functions for time-based analysis. You will then connect databases to Python with **SQLAlchemy**, the standard library for database access, and finish with the practices that make queries safe and reliable: parameterized queries that prevent SQL injection, transactions, and indexing. By the end you can answer detailed analytical questions in SQL and integrate a database into a Pandas workflow.
 
-This week's work happens in **Kaggle notebooks**, using Python's built-in `sqlite3` module. Your assignment is submitted as a Kaggle notebook.
+This week's work happens in **Kaggle notebooks**. You have two submissions this week: the Kaggle assignment and a milestone for your final project. The project milestone instructions are on this week's assignment page.
 
-**Where this week fits:** This week focuses on the **Get** step of the [data analysis cycle](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/02%20-%20Intro%20to%20Data%20Engineering%20with%20Pandas.md#the-data-analysis-cycle): storing data in a database and retrieving exactly the data you need.
+**Where this week fits:** This week focuses on the **Analyze** step of the [data analysis cycle](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/02%20-%20Intro%20to%20Data%20Engineering%20with%20Pandas.md#the-data-analysis-cycle), using SQL. Your project milestone also completes the **Get** step for your final project.
 
 **Learning Objectives**
 
 This week, I can...
 
-* Explain tables, primary and foreign keys, associations, constraints, and transactions.
-* Create and populate a SQLite database with `sqlite3`, using parameterized statements.
-* Query data with `SELECT`, `WHERE`, `ORDER BY`, `GROUP BY`, and joins.
-* Modify data with `UPDATE` and `DELETE`, and move data between SQL and Pandas.
+* Aggregate across joins and filter groups with `HAVING`.
+* Write subqueries and self-joins, and use window functions and date functions.
+* Connect to a database with SQLAlchemy and read and write through an engine.
+* Prevent SQL injection with parameterized queries, and use transactions and indexes.
 
 ## Topics
 
-1. **[Relational Thinking](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/07%20-%20Databases%20and%20SQL/01_relational_thinking.md)**
+1. **[Aggregation in Depth](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/08%20-%20Advanced%20SQL%20and%20Integration/01_aggregation_in_depth.md)**
 
-   Why a relational database beats a folder of CSV files: tables, primary and foreign keys, one-to-many and many-to-many associations, constraints, and transactions.
+   Grouping by several columns, aggregating across a join to show readable names, and filtering groups with `HAVING` versus `WHERE`.
 
-2. **[Creating and Populating a Database](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/07%20-%20Databases%20and%20SQL/02_creating_populating_databases.md)**
+2. **[Subqueries and Complex Joins](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/08%20-%20Advanced%20SQL%20and%20Integration/02_subqueries_complex_joins.md)**
 
-   Connecting with `sqlite3`, defining tables and constraints with `CREATE TABLE`, and inserting data with parameterized statements and foreign keys.
+   Subqueries in `WHERE` and `FROM`, correlated subqueries, and joining a table to itself with a self-join.
 
-3. **[Querying with SELECT](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/07%20-%20Databases%20and%20SQL/03_querying_select.md)**
+3. **[Window Functions and Dates](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/08%20-%20Advanced%20SQL%20and%20Integration/03_window_functions_dates.md)**
 
-   Retrieving and filtering data with `SELECT` and `WHERE`, sorting and limiting results, and summarizing with aggregate functions and `GROUP BY`.
+   Ranking and running totals with window functions and `PARTITION BY`, and working with dates using SQLite's date and time functions.
 
-4. **[Joins, Updates, and Deletes](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/07%20-%20Databases%20and%20SQL/04_joins_updates_deletes.md)**
+4. **[Connecting with SQLAlchemy](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/08%20-%20Advanced%20SQL%20and%20Integration/04_sqlalchemy.md)**
 
-   Combining tables with `INNER JOIN` and `LEFT JOIN`, and changing data with `UPDATE` and `DELETE` — including the danger of a missing `WHERE` clause.
+   Creating an engine with `create_engine`, reading and writing through it with Pandas, the difference between `connect()` and `begin()`, and a look at the ORM.
 
-5. **[SQL and Pandas Together](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/07%20-%20Databases%20and%20SQL/05_sql_and_pandas.md)**
+5. **[Safe and Reliable Queries](https://github.com/Code-the-Dream-School/python-for-data-analysis-v3/blob/main/lessons/08%20-%20Advanced%20SQL%20and%20Integration/05_safe_queries.md)**
 
-   Loading query results into a DataFrame with `pd.read_sql_query`, writing a DataFrame to a table with `df.to_sql`, and deciding what work belongs in SQL versus Pandas.
+   Preventing SQL injection with parameterized queries (in both `sqlite3` and SQLAlchemy), using transactions and rollbacks, and adding indexes.
 
 ## Summary
 
-This week added the database to your toolkit. You learned what a relational database is and why its structure — tables, keys, associations, and constraints — keeps data organized and reliable, and how transactions protect it during changes. You built a database with `sqlite3`, defined tables with constraints, and inserted data using parameterized statements. You queried that data with `SELECT`, `WHERE`, `ORDER BY`, and `GROUP BY`, combined tables with joins, and modified data with `UPDATE` and `DELETE`. Finally, you connected SQL to Pandas, using SQL to narrow the data and Pandas to analyze it.
+This week extended your SQL from basic queries to real analysis. You can aggregate across joins and filter the results with `HAVING`, write subqueries and correlated subqueries, join a table to itself, and use window functions to rank rows and compute running totals without collapsing them. You can work with dates for time-based analysis. You also learned to connect databases through SQLAlchemy, which uses one consistent approach for every database system, and to write queries that are safe against injection and reliable through transactions and indexing.
 
-Several ideas from earlier weeks reappeared in SQL form: a `JOIN` is the database version of Week 4's `merge`, `GROUP BY` mirrors Pandas' `groupby`, and constraints enforce automatically the kind of validation you did by hand in Week 3. Next week continues with more advanced SQL — deeper aggregation, subqueries, window functions — and introduces SQLAlchemy, a higher-level way to connect to databases. Week 8 also includes a milestone for your final project.
+A few threads came together here. The parameterized `?` placeholders you have used since Week 7 were explained: they prevent SQL injection, and the same care is needed in SQLAlchemy, which is not automatically safe. Transactions, introduced as a concept in Week 7, became practical code. And `read_sql_query` and `to_sql` from Week 7 now work through an engine as well as a raw connection. With two weeks of databases complete, you have the tools to store, query, and analyze data at scale — which is why this week includes a milestone that puts your final-project data into a database and runs analytical queries against it.
