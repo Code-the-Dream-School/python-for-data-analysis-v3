@@ -122,9 +122,6 @@ The `hue` argument colors each point by a category (here, whether the passenger 
 
 ---
 
-<!-- ===== NEW MATERIAL (v3) — begin: design principles as concrete rules ===== -->
-> **🆕 NEW in v3** — *The porting notes ask for design principles stated as concrete rules. Old Lesson 7 covered customization mechanics but no design guidance. Please review.*
-
 ## Design Rules for Clear, Honest Charts
 
 Good customization is not decoration — it is making the chart accurate and easy to read. A few rules cover most cases:
