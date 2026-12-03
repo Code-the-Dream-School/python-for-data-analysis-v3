@@ -104,7 +104,7 @@ You will build the project in its own repository, set up the **same way you set 
 Open the `proposal.md` file already in your repository and fill in its four sections (about one page total):
 
 1. **Dataset** — which dataset you chose.
-2. **Question** — the main question you plan to answer with it. A good question is specific enough to answer with the columns available (for example, "Which product categories are most profitable by region?" rather than "What is interesting about sales?").
+2. **Question** — the main question you plan to answer with it. A good question is specific enough to answer with the columns available (for example, "Which product categories are most profitable by region?" rather than "What is interesting about sales?"). To test your question, name the columns it depends on. If you cannot name them, the question is still too broad. Writing this question is the **Ask** step of the data analysis cycle from Week 2.
 3. **Feasibility** — why the dataset can answer your question. Name a few columns you will use and confirm the dataset is large enough and clean enough to work with.
 4. **Expected insights** — what you expect to find, or a hypothesis you want to test.
 
