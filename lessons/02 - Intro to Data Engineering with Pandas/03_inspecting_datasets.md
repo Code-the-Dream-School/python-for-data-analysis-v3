@@ -136,6 +136,20 @@ max    41.000000
 
 In one line you learn that ages run from 22 to 41 and cluster in the late twenties. This is your first glance at whether the numbers are reasonable — a `max` age of `410` or a `min` of `-3` would jump out here immediately.
 
+> **Math Note: Reading `describe()`**
+>
+> * **count** is the number of values that are not missing. In formulas, the count is written as **n**.
+> * **mean** is the average. Add all the values, and then divide by how many values there are. In math notation, this is written as:
+>
+>   x̄ = Σx / n
+>
+>   **x̄** (read as "x bar") is the mean. **Σ** is the Greek capital letter *sigma*, and it means "add up all of these." So **Σx** is the sum of every value. For the ages above, Σx = 175 and n = 6, so x̄ = 175 / 6 ≈ 29.17.
+> * **std** is the **standard deviation**. It measures how far the values typically are from the mean. A small standard deviation means the values are close together, and a large one means they are spread out. Here, a typical age is about 6.8 years away from the mean.
+> * **25%**, **50%**, and **75%** are **percentiles**. About 25% of the values are below the 25% value (24.75), and about 75% are below the 75% value (31.25). The 50% value is the **median**, which is the middle value when the data is sorted. With an even number of values, the median is the average of the two middle values. Here, those are 27 and 29, so the median is 28.0.
+> * The 25% and 75% values are also called the **first quartile (Q1)** and the **third quartile (Q3)**. You will use them to find outliers in Week 3.
+>
+> You do not need to calculate any of these values by hand, because Pandas calculates them for you. You do need to know what each one tells you about the data.
+
 > By default `describe()` only reports numeric columns. To summarize text columns instead, pass `df.describe(include='object')` — you'll get counts, number of unique values, and the most frequent value for each.
 
 ## Counting Categories with `value_counts()`
